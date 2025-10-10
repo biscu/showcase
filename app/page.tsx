@@ -56,7 +56,7 @@ export default function Home() {
         ease: "cubic-bezier(0.61, 0.02, 0.2, 1)",
         y: 50,
         stagger: 0.1,
-        delay: 0.5,
+        delay: 0.6,
       });
     };
 
