@@ -2,6 +2,14 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
+// Type declarations for global objects
+declare global {
+  interface Window {
+    gsap: any;
+    SplitText: any;
+  }
+}
+
 export default function Home() {
   const paragraphRef = useRef<HTMLParagraphElement | null>(null);
   const paragraphRef2 = useRef<HTMLParagraphElement | null>(null);
@@ -12,8 +20,8 @@ export default function Home() {
     let cancelled = false;
 
     const init = () => {
-      const gsap = (window as any)?.gsap;
-      const SplitText = (window as any)?.SplitText;
+      const gsap = window.gsap;
+      const SplitText = window.SplitText;
       const target = paragraphRef.current;
       const target2 = paragraphRef2.current;
       if (!gsap || !SplitText || !target || !target2) {
@@ -43,7 +51,7 @@ export default function Home() {
       parentLines2.forEach(line => line.style.overflow = 'hidden');
 
       // Animate the parent lines themselves (the outer divs) with stagger
-      (window as any).gsap.from(parentLines, {
+      gsap.from(parentLines, {
         duration: 0.8,
         ease: "cubic-bezier(0.61, 0.02, 0.2, 1)",
         y: 50,
@@ -51,7 +59,7 @@ export default function Home() {
         delay: 0.1,
       });
 
-      (window as any).gsap.from(parentLines2, {
+      gsap.from(parentLines2, {
         duration: 0.8,
         ease: "cubic-bezier(0.61, 0.02, 0.2, 1)",
         y: 50,
