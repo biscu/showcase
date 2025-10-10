@@ -2,21 +2,13 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
-// Type declarations for global objects
-declare global {
-  interface Window {
-    gsap: any;
-    SplitText: any;
-  }
-}
-
 export default function Home() {
-  const paragraphRef = useRef<HTMLParagraphElement | null>(null);
-  const paragraphRef2 = useRef<HTMLParagraphElement | null>(null);
+  const paragraphRef = useRef(null);
+  const paragraphRef2 = useRef(null);
 
   useEffect(() => {
-    let split: any;
-    let split2: any;
+    let split;
+    let split2;
     let cancelled = false;
 
     const init = () => {
@@ -45,14 +37,14 @@ export default function Home() {
       target2.style.visibility = 'visible';
 
       // Set overflow hidden on parent line wrappers (the outer divs that contain the text)
-      const parentLines = split.lines as HTMLElement[];
-      const parentLines2 = split2.lines as HTMLElement[];
+      const parentLines = split.lines;
+      const parentLines2 = split2.lines;
       parentLines.forEach(line => line.style.overflow = 'hidden');
       parentLines2.forEach(line => line.style.overflow = 'hidden');
 
       // Animate the parent lines themselves (the outer divs) with stagger
       gsap.from(parentLines, {
-        duration: 0.8,
+        duration: 0.7,
         ease: "cubic-bezier(0.61, 0.02, 0.2, 1)",
         y: 50,
         stagger: 0.1,
@@ -60,7 +52,7 @@ export default function Home() {
       });
 
       gsap.from(parentLines2, {
-        duration: 0.8,
+        duration: 0.7,
         ease: "cubic-bezier(0.61, 0.02, 0.2, 1)",
         y: 50,
         stagger: 0.1,
