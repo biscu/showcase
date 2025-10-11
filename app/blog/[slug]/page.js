@@ -1,6 +1,8 @@
 import { getAllPosts, getPostBySlug } from '../../../lib/posts';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import Link from 'next/link';
+import Showcase from '../../../components/Showcase';
+import InteractiveButton from '../../../components/InteractiveButton';
 
 export async function generateStaticParams() {
   const posts = getAllPosts();
@@ -14,11 +16,11 @@ export default function BlogPost({ params }) {
   
   if (!post) {
     return (
-      <div className="font-sans min-h-screen bg-[#F2F2F2] flex items-center justify-center">
+      <div className="font-sans min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold mb-4">Post not found</h1>
-          <Link href="/blog" className="text-blue-600 hover:text-blue-800">
-            ← Back to blog
+          <h1 className="text-2xl font-bold mb-4 text-white">Post not found</h1>
+          <Link href="/blog" className="text-blue-400 hover:text-blue-300">
+            Back to blog
           </Link>
         </div>
       </div>
@@ -26,21 +28,12 @@ export default function BlogPost({ params }) {
   }
 
   return (
-    <div className="font-sans min-h-screen bg-[#F2F2F2]">
-      <div className="max-w-4xl mx-auto px-6 py-16">
-        <div className="mb-8">
-          <Link 
-            href="/blog"
-            className="inline-flex items-center text-gray-600 hover:text-gray-800 transition-colors mb-6"
-          >
-            ← Back to blog
-          </Link>
-        </div>
-
-        <article className="bg-white rounded-lg p-8 shadow-sm">
+    <div className="font-sans min-h-screen">
+      <div className="max-w-2xl mx-auto px-6 py-16">
+        <article className=" ">
           <header className="mb-8">
-            <h1 className="text-4xl font-bold mb-4">{post.title}</h1>
-            <div className="flex items-center text-gray-500 text-sm">
+            <h1 className="text-4xl font-bold mb-4 text-white">{post.title}</h1>
+            <div className="flex items-center text-gray-400 text-sm">
               <time>
                 {new Date(post.date).toLocaleDateString('en-US', {
                   year: 'numeric',
@@ -52,7 +45,13 @@ export default function BlogPost({ params }) {
           </header>
 
           <div className="prose prose-lg max-w-none">
-            <MDXRemote source={post.content} />
+            <MDXRemote 
+              source={post.content} 
+              components={{
+                Showcase,
+                InteractiveButton,
+              }}
+            />
           </div>
         </article>
       </div>
