@@ -69,7 +69,7 @@ export default function Home() {
     };
   }, []);
   return (
-    <div className="font-sans min-h-screen flex flex-col items-center justify-center bg-[#F2F2F2]">
+    <div className="font-season min-h-screen flex flex-col items-center justify-center bg-[#F2F2F2]">
       <div className="max-w-lg">
       <p ref={paragraphRef} className="text-2xl" style={{ visibility: 'hidden' }}>Designed in Milano, designer in Stockholm. Davide design apps, sites and design system. Obsessed with branding and motion, always prototyping, usually in code. <br></br><br></br></p>
       <p ref={paragraphRef2} className="text-2xl pt-12" style={{ visibility: 'hidden' }}>Soon on a new adventure…</p>
