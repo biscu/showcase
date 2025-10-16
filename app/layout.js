@@ -48,6 +48,10 @@ export default function RootLayout({ children }) {
           src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"
           strategy="afterInteractive"
         />
+        <Script
+          src="https://unpkg.com/framer-motion@11/dist/framer-motion.js"
+          strategy="afterInteractive"
+        />
         {children}
       </body>
     </html>

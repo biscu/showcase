@@ -3,6 +3,7 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import Link from 'next/link';
 import Showcase from '../../../components/Showcase';
 import InteractiveButton from '../../../components/InteractiveButton';
+import Calendar from '../../../components/Calendar';
 
 export async function generateStaticParams() {
   const posts = getAllPosts();
@@ -50,6 +51,7 @@ export default function BlogPost({ params }) {
               components={{
                 Showcase,
                 InteractiveButton,
+                Calendar,
               }}
             />
           </div>
